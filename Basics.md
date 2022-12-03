@@ -1,9 +1,5 @@
 # Basics
 
-tea is not a package manager.
-
-*tea is unified packaging infrastructure*.
-
 tea works in the terminal. The instructions on this page are aimed at people who aren't developers and are new to Terminal. So it's pretty basic. And there will be a lot of examples.
 
 If you don't know how to use the terminal, please do a web search for "unix terminal" and read a little bit before trying anything here. You should at least understand how to read paths (e.g. "~/" vs "/"), what a symlink is, how the Terminal finds commands or tools to run (the PATH variable), and what wget is.
@@ -54,6 +50,12 @@ To update tea, just run the same installer.
 
 ## What are Package Managers?
 
+tea is not a package manager.
+
+*tea is unified packaging infrastructure*.
+
+That means tea includes package manager functionality but it doesn't have an install, update, or uninstall commands because you use tea for more than just installing software.
+
 There are basically 2 types of package managers: OS and source code package managers. An OS package manager installs tools that you can use in the terminal. A source code package manager installs libraries and source code files that a developer would use to create tools.
 
 Existing OS package managers.
@@ -68,9 +70,15 @@ Existing source code managers (these run on all platforms).
 - pip
 - gem
 
-tea aims to be a unified packaging infrastructure. That means it will do both, but it wont replace existing tools either. tea's infrastructure is being designed so existing package managers will be able to use it.
+tea aims to work with both os and source code. At first, the focus is on managing source code (because that same source code is going to be used to then build everything else later on down the road).
 
-But at first, the focus is on managing source code (because that same source code is going to be used to then build everything else later on down the road).
+tea doesn't replace existing tools. tea's infrastructure is being designed so existing package managers will be able to use it.
+
+## Find tea packages
+
+
+
+
 
 ## tea Usage
 
@@ -80,7 +88,7 @@ In its most basic form, Tea will install a package if needed *and* run a command
 tea +pkg
 ```
 
-In the text above, "+pkg" should be replaced with the name of the package. Here is a real example that installs wget and opens a REPL.
+In the text above, "+pkg" should be replaced with the name of the package. Here is a real example that installs wget and opens a REPL. The REPL has tea in the PATH. `which` is a command that shows which command will run if you type it in the terminal. If `which` can't find a command, then the command isn't in the PATH.
 
 ```
 > tea +gnu.org/wget
@@ -123,7 +131,7 @@ tea: installed: /opt/tea/python.org/v3.11.0
 Hello, World
 ```
 
-Here is a Python script. Use TextEdit, Notepad, or a Terminal editor () Save this code and name it "hello-world.py".
+Here is a Python script. Use TextEdit, Notepad, or a Terminal editor to create this file. Save this code and name it "hello-world.py".
 
 ```
 #!/usr/bin/env python
@@ -156,8 +164,6 @@ sudo ln -s tea /usr/local/bin/wget
 
 That will create a symlink for wget. And it just works!
 
-I believe we are going to need a tool to manage these though. The number of these symlinks can quickly get out of control.
-
 You can also create these symlinks in a different directory and add that directory to the PATH. 
 
 ```
@@ -175,19 +181,32 @@ To permanently add that path to your shell (zsh) run this.
 echo 'export PATH="$HOME/.tea_bin:$PATH"' >> ~/.zshrc
 ```
 
-## Use Tea to Install Something
+You can also create shell aliases or wrapper scripts. Here is an alias. Put this in ~/.zshrc
+
+```
+alias foo='tea +foo/bar foo'
+```
+
+Here is a shell script. Put this in /usr/local/bin
+
+```
+#!/bin/sh
+exec tea +foo/bar foo "$@"
+```
+
+## Install a package
 
 Right now there is no difference between running something with Tea and installing something and running it. So if you only want to install something, then run a command that doesn't do anything.
 
-For example, install Python if missing.
+For example, install Python if missing and run python and print it's version.
 
 	tea +python.org python --version
 
-Or 
+Or just run the echo command and print nothing.
 
 	tea +python.org echo ""
 
-## Intermediate tea usage
+## Install a specific package version
 
 You can specify multiple packages and create a REPL with those dependencies in the PATH.
 
@@ -205,6 +224,31 @@ This will run the latest python 3.x.
 
 	tea +python.org^3.10 python
 
+Do not modify the symlinks in ~/.tea/, for example.
+
+```
+ls -l /opt/tea/lua.org:
+total 0
+lrwxr-xr-x  1 u0076374  wheel    6 Dec  3 01:26 v* -> v5.4.4
+lrwxr-xr-x  1 u0076374  wheel    6 Dec  3 01:26 v5 -> v5.4.4
+lrwxr-xr-x  1 u0076374  wheel    6 Dec  3 01:26 v5.4 -> v5.4.4
+drwxr-xr-x  7 u0076374  wheel  224 Dec  1 11:03 v5.4.4
+```
+
+The symlinks in those directories are for you so you can access specific versions. Changing them won't alter what version tea runs. Use the `tea +pkg=version` format to control what tea uses.
+
+## Upgrading
+
+Some utilities will try to update themselves, but you shouldn't do that. Use tea to install the newer version.
+
+## Uninstalling packages
+
+Packages are self-contained. Just remove the directory for the package.
+
+`rm -r ~/.tea/**pkg_name**`
+
+If you create symlinks, aliases, or wrapper scripts (see discussion of the path), then remove those too.
+
 ## Unintentionally modifying/updating packages 
 
 You probably don't want to do this!
@@ -216,7 +260,7 @@ tea +python.org pip install some_package
 Or this!
 
 ```
-tea npm install -g some_package
+tea -X npm install -g some_package
 ```
 
 The packages will be installed to ~/.tea/python.org/v3.11.0/lib/python3.11/site-packages and ~/.tea/npmjs.com/v9.0.1/lib/node_modules, which most likely *isn't* what you want.
@@ -228,3 +272,15 @@ tea +python.org=3.10.8 pip install --upgrade pip
 ```
 
 It kind of defeats the purpose of having versioned installs.
+
+## Summary of steps
+
+- Install tea
+- Find a package that tea supports
+    - The [tea.xyz](tea.xyz) website lists all of the packages it supports.
+    - You can also look in ~/.tea/tea.xyz/var/pantry/projects
+- Install and use the package
+    - `tea +pkg cmd [args]`
+    - Optional: symlink e.g `ln -s tea /usr/local/bin/**cmd_name**`
+    - Optional: alias (see above)
+    - Optional: wrapper shell script (see above)
