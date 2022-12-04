@@ -1,5 +1,3 @@
-# Basics
-
 tea works in the terminal. The instructions on this page are aimed at people who aren't developers and are new to Terminal. So it's pretty basic. And there will be a lot of examples.
 
 If you don't know how to use the terminal, please do a web search for "unix terminal" and read a little bit before trying anything here. You should at least understand how to read paths (e.g. "~/" vs "/"), what a symlink is, how the Terminal finds commands or tools to run (the PATH variable), and what wget is.
@@ -90,7 +88,7 @@ tea aims to work with both os and source code. At first, the focus is on managin
 
 If you use one of the other package managers, tea isn't trying to replace the existing tools. tea's infrastructure is being designed so existing package managers will be able to use it. If you are involved in the other package managers, we really hope you are willing to consider our infrastructure.
 
-## Find tea packages
+## Find tea Packages
 
 There is a lot of room for improvement here. The packages are listed on tea's front page, [tea.xyz](https://tea.xyz), or the dedicated packages page, [tea.xyz/+](https://tea.xyz/+/).
 
@@ -235,7 +233,7 @@ Here is a shell script. Put this in /usr/local/bin
 exec tea +foo/bar foo "$@"
 ```
 
-## Install a package
+## Install a Package
 
 Right now there is no difference between running something with Tea and installing something and running it. So if you only want to install something, then run a command that doesn't do anything.
 
@@ -249,7 +247,7 @@ Or just run the echo command and print nothing.
 
 Eventually, someone is going to write an extension that will only do installs. For now, because tea is designed to do more than just install packages it doesn't include the install command. Installing is just a by-product of using tea.
 
-## Install a specific package version
+## Install a Specific Package Version
 
 Specify a specific version of a package.
 
@@ -276,7 +274,15 @@ drwxr-xr-x  7 u0076374  wheel  224 Dec  1 11:03 v5.4.4
 
 The symlinks in those directories are for you so you can access specific versions. Changing them won't alter what version tea runs. Use the `tea +pkg=version` format to control what tea uses.
 
-## Upgrading packages
+## Uninstalling Packages
+
+Packages are self-contained. Just remove the directory for the package.
+
+`rm -r ~/.tea/**pkg_name**`
+
+If you create symlinks, aliases, or wrapper scripts (see discussion of the path), then remove those too.
+
+## Upgrading Packages
 
 Some utilities will try to update themselves, but you shouldn't do that. Use tea to install the newer version.
 
@@ -301,20 +307,6 @@ tea +python.org=3.10.8 pip install --upgrade pip
 ```
 
 It kind of defeats the purpose of having versioned installs.
-
-## Uninstalling packages
-
-Packages are self-contained. Just remove the directory for the package.
-
-`rm -r ~/.tea/**pkg_name**`
-
-If you create symlinks, aliases, or wrapper scripts (see discussion of the path), then remove those too.
-
-## Advanced usage
-
-You can specify multiple packages and create a REPL with those dependencies in the PATH.
-
-	tea +invisible-island.net/ncurses +sourceware.org/bzip2 +tea.xyz/gx/cc +gnu.org/make
 
 ## Summary of steps
 
