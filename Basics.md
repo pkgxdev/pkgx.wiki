@@ -38,23 +38,39 @@ You can also download the installer.
 
 	curl -o install.sh https://tea.xyz
 
-You can also download the tea binary for your platform.
+You can also download the tea binary. `curl dist.tea.xyz` will print the url to the latest version. Or you can download it from the [releases page](https://github.com/teaxyz/cli/releases).
 
-	curl 
+	curl dist.tea.xyz
+
+	# tea/cli
+
+	  We recommend our installer (`sh <(curl tea.xyz)`), however tea/cli is a
+	  standalone binary. Download for your platform and run it anywhere you like.
+
+	  macOS/apple   https://dist.tea.xyz/tea.xyz/darwin/aarch64/v0.16.0.tar.gz
+	  macOS/intel   https://dist.tea.xyz/tea.xyz/darwin/x86-64/v0.16.0.tar.gz
+	  linux/aarch64 https://dist.tea.xyz/tea.xyz/linux/aarch64/v0.16.0.tar.gz
+	  linux/intel   https://dist.tea.xyz/tea.xyz/linux/x86-64/v0.16.0.tar.gz
+
+	# Further Information
+
+	  https://github.com/teaxyz/cli
 
 ### Updating tea
 
-To update tea, just run the same installer.
+To update tea, run the same installer or download the newer binary.
 
 	sh <(curl https://tea.xyz)
 
 ## What are Package Managers?
 
+Package managers automate installing, upgrading, configuring, and removing software.
+
 tea is not a package manager.
 
 *tea is unified packaging infrastructure*.
 
-That means tea includes package manager functionality but it doesn't have an install, update, or uninstall commands because you use tea for more than just installing software.
+To clarify, tea includes package manager functionality but it doesn't have install, update, configure, or uninstall commands because you use tea for more than just package management. If you want to be boring, you can use tea exclusively for package management, but we hope you use tea for much more. More about that later. Let's discuss how tea does package management.
 
 There are basically 2 types of package managers: OS and source code package managers. An OS package manager installs tools that you can use in the terminal. A source code package manager installs libraries and source code files that a developer would use to create tools.
 
@@ -70,15 +86,38 @@ Existing source code managers (these run on all platforms).
 - pip
 - gem
 
-tea aims to work with both os and source code. At first, the focus is on managing source code (because that same source code is going to be used to then build everything else later on down the road).
+tea aims to work with both os and source code. At first, the focus is on managing source code (because that same source code is going to be used to then build everything else later on down the road). Because of this, the main tea documentation is aimed at developers.
 
-tea doesn't replace existing tools. tea's infrastructure is being designed so existing package managers will be able to use it.
+If you use one of the other package managers, tea isn't trying to replace the existing tools. tea's infrastructure is being designed so existing package managers will be able to use it. If you are involved in the other package managers, we really hope you are willing to consider our infrastructure.
 
 ## Find tea packages
 
+There is a lot of room for improvement here. The packages are listed on tea's front page, [tea.xyz](https://tea.xyz), or the dedicated packages page, [tea.xyz/+](https://tea.xyz/+/).
 
+You can also look in ~/.tea/tea.xyz/var/pantry/projects. That won't list all of the software though.
 
+As of early December 2022, here's a short quick list of some useful tools.
 
+- [ffmpeg](https://tea.xyz/+ffmpeg.org/)
+- htop
+- [jq](https://tea.xyz/+stedolan.github.io/jq/)
+- mc
+- [pcre](https://tea.xyz/+pcre.org/)
+- prettyping
+- vhs
+- [wget](https://tea.xyz/+gnu.org/wget/)
+- youtube-dl
+
+And here is a short quick list of some programming languages.
+
+- [c/c++/etc](hhttps://tea.xyz/+tea.xyz/gx/cc/)
+- [deno](https://tea.xyz/+deno.land/)
+- [go](https://tea.xyz/+go.dev/)
+- lua
+- [node](https://tea.xyz/+nodejs.org/)
+- [python](https://tea.xyz/+python.org/)
+- [ruby](https://tea.xyz/+ruby-lang.org/)
+- [rust](https://tea.xyz/+rust-lang.org/)
 
 ## tea Usage
 
@@ -120,7 +159,7 @@ tea +gnu.org/wget wget http://example.com
 You can also execute wget by specifying the path directly.
 
 ```
-~/.tea/gnu.org/wget/v\*/bin/wget
+~/.tea/gnu.org/wget/v\*/bin/wget http://example.com
 ```
 
 Here's a different example. This runs the Python "Hello, World" example. Installing and running Python has never been easier.
@@ -128,6 +167,8 @@ Here's a different example. This runs the Python "Hello, World" example. Install
 ```
 > echo 'print("Hello, World")' | tea +python.org python
 tea: installed: /opt/tea/python.org/v3.11.0
+Hello, World
+> tea +python.org python -c 'print("Hello, World")'
 Hello, World
 ```
 
@@ -206,11 +247,9 @@ Or just run the echo command and print nothing.
 
 	tea +python.org echo ""
 
+Eventually, someone is going to write an extension that will only do installs. For now, because tea is designed to do more than just install packages it doesn't include the install command. Installing is just a by-product of using tea.
+
 ## Install a specific package version
-
-You can specify multiple packages and create a REPL with those dependencies in the PATH.
-
-	tea +invisible-island.net/ncurses +sourceware.org/bzip2 +tea.xyz/gx/cc +gnu.org/make
 
 Specify a specific version of a package.
 
@@ -224,7 +263,7 @@ This will run the latest python 3.x.
 
 	tea +python.org^3.10 python
 
-Do not modify the symlinks in ~/.tea/, for example.
+Do not modify the version symlinks in ~/.tea/, for example.
 
 ```
 ls -l /opt/tea/lua.org:
@@ -237,21 +276,11 @@ drwxr-xr-x  7 u0076374  wheel  224 Dec  1 11:03 v5.4.4
 
 The symlinks in those directories are for you so you can access specific versions. Changing them won't alter what version tea runs. Use the `tea +pkg=version` format to control what tea uses.
 
-## Upgrading
+## Upgrading packages
 
 Some utilities will try to update themselves, but you shouldn't do that. Use tea to install the newer version.
 
-## Uninstalling packages
-
-Packages are self-contained. Just remove the directory for the package.
-
-`rm -r ~/.tea/**pkg_name**`
-
-If you create symlinks, aliases, or wrapper scripts (see discussion of the path), then remove those too.
-
-## Unintentionally modifying/updating packages 
-
-You probably don't want to do this!
+You don't want to do this!
 
 ```
 tea +python.org pip install some_package
@@ -272,6 +301,20 @@ tea +python.org=3.10.8 pip install --upgrade pip
 ```
 
 It kind of defeats the purpose of having versioned installs.
+
+## Uninstalling packages
+
+Packages are self-contained. Just remove the directory for the package.
+
+`rm -r ~/.tea/**pkg_name**`
+
+If you create symlinks, aliases, or wrapper scripts (see discussion of the path), then remove those too.
+
+## Advanced usage
+
+You can specify multiple packages and create a REPL with those dependencies in the PATH.
+
+	tea +invisible-island.net/ncurses +sourceware.org/bzip2 +tea.xyz/gx/cc +gnu.org/make
 
 ## Summary of steps
 
