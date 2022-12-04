@@ -119,7 +119,7 @@ And here is a short quick list of some programming languages.
 
 ## tea Usage
 
-In its most basic form, Tea will install a package if needed *and* run a command or open a [REPL](https://en.wikipedia.org/wiki/Read-eval-print_loop) with the package in the PATH.
+In its most basic form, tea will install a package if needed *and* run a command or open a [REPL](https://en.wikipedia.org/wiki/Read-eval-print_loop) with the package in the PATH.
 
 ```
 tea +pkg
@@ -193,7 +193,7 @@ Hello, World
 
 ```
 
-## Tea PATH
+## tea PATH
 
 Note, tea doesn't add anything it installs to the PATH. As shown above, you can execute the command directly or use tea to run stuff. The easiest way to get the stuff you install with tea added to the path (starting with the cli v0.14.5) is to create a symlink to tea using the name of the tool you'd like.
 
@@ -235,7 +235,7 @@ exec tea +foo/bar foo "$@"
 
 ## Install a Package
 
-Right now there is no difference between running something with Tea and installing something and running it. So if you only want to install something, then run a command that doesn't do anything.
+Right now there is no difference between running something with tea and installing something and running it. So if you only want to install something, then run a command that doesn't do anything.
 
 For example, install Python if missing and run python and print it's version.
 
