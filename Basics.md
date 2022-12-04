@@ -284,29 +284,29 @@ If you create symlinks, aliases, or wrapper scripts (see discussion of the path)
 
 ## Upgrading Packages
 
-Some utilities will try to update themselves, but you shouldn't do that. Use tea to install the newer version.
-
-You don't want to do this!
-
-```
-tea +python.org pip install some_package
-```
-
-Or this!
-
-```
-tea -X npm install -g some_package
-```
-
-The packages will be installed to ~/.tea/python.org/v3.11.0/lib/python3.11/site-packages and ~/.tea/npmjs.com/v9.0.1/lib/node_modules, which most likely *isn't* what you want.
-
-You also don't want to do this.
+Some utilities will try to update themselves, but you shouldn't do that. Use tea to install the newer version. You don't want to do this.
 
 ```
 tea +python.org=3.10.8 pip install --upgrade pip
 ```
 
 It kind of defeats the purpose of having versioned installs.
+
+## Installing "Globally" into a Package Silo
+
+tea's packages are installed as siloed virtual environments. You probably don't want to install other packages into them.
+
+```
+tea +python.org pip install some_package
+```
+
+The package will be installed to ~/.tea/python.org/v3.11.0/lib/python3.11/site-packages.
+
+```
+tea -X npm install -g some_package
+```
+
+The package will be installed to ~/.tea/npmjs.com/v9.0.1/lib/node_modules. This probably *isn't* what you want.
 
 ## Summary of steps
 
