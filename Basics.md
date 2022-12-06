@@ -208,7 +208,7 @@ You can also create these symlinks in a different directory and add that directo
 ```
 mkdir ~/.tea_bin
 ln -s /usr/local/bin/tea ~/.tea_bin/tea
-ln -s tea ~/.tea_bin/wgett
+ln -s tea ~/.tea_bin/wget
 export PATH="$HOME/.tea_bin:$PATH"
 which wget
 /Users/james/.tea_bin/wget
