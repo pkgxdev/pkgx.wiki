@@ -17,3 +17,13 @@ license!). Honestly we think you should
 absolutely bundle and deploy tea’s prefix with your software. We designed it
 so that it would be easier for you to do this than anything that has come
 before.
+
+## I thought you were decentralized and web3 and shit
+
+[tea is creating new technologies that will change how open source is funded][white-paper].
+tea/cli is an essential part of that endeavor and is released
+prior to our protocol in order to bootstrap our holistic vision.
+
+We don’t subscribe to any particular “web” at tea.xyz, our blockchain
+component will be an implementation detail that you won’t need to think about
+(but we think you will want to).
