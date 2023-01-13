@@ -20,7 +20,7 @@ before.
 
 ## I thought you were decentralized and web3 and shit
 
-[tea is creating new technologies that will change how open source is funded][white-paper].
+[tea is creating new technologies that will change how open source is funded](https://github.com/teaxyz/white-paper).
 tea/cli is an essential part of that endeavor and is released
 prior to our protocol in order to bootstrap our holistic vision.
 
