@@ -24,13 +24,13 @@ Here are some of the options when you install tea. For example, you can install 
 
 	sh <(curl https://tea.xyz) -s
 
-or
+You can specify the location of tea. By default, tea is installed at "~/.tea". If you change it, remember that all examples with "~/.tea" should be replaced with your prefix.
 
-	YES=1 sh <(curl https://tea.xyz)
+	sh <(curl https://tea.xyz) --prefix /opt/tea
 
-You can specify the location of tea. By default, TEA_PREFIX is "~/.tea". If you change it, remember that all examples with "~/.tea" should be replaced with your prefix.
+Be sure to set the TEA_PREFIX environment variable if you change the location.
 
-	TEA_PREFIX=/opt/tea sh <(curl https://tea.xyz)
+	export TEA_PREFIX=/opt/tea
 
 You can also download the installer.
 
@@ -45,10 +45,10 @@ You can also download the tea binary. `curl dist.tea.xyz` will print the url to 
 	  We recommend our installer (`sh <(curl tea.xyz)`), however tea/cli is a
 	  standalone binary. Download for your platform and run it anywhere you like.
 
-	  macOS/apple   https://dist.tea.xyz/tea.xyz/darwin/aarch64/v0.16.0.tar.gz
-	  macOS/intel   https://dist.tea.xyz/tea.xyz/darwin/x86-64/v0.16.0.tar.gz
-	  linux/aarch64 https://dist.tea.xyz/tea.xyz/linux/aarch64/v0.16.0.tar.gz
-	  linux/intel   https://dist.tea.xyz/tea.xyz/linux/x86-64/v0.16.0.tar.gz
+	  macOS/apple   https://dist.tea.xyz/tea.xyz/darwin/aarch64/v0.20.0.tar.gz
+	  macOS/intel   https://dist.tea.xyz/tea.xyz/darwin/x86-64/v0.20.0.tar.gz
+	  linux/aarch64 https://dist.tea.xyz/tea.xyz/linux/aarch64/v0.20.0.tar.gz
+	  linux/intel   https://dist.tea.xyz/tea.xyz/linux/x86-64/v0.20.0.tar.gz
 
 	# Further Information
 
@@ -60,15 +60,17 @@ To update tea, run the same installer or download the newer binary.
 
 	sh <(curl https://tea.xyz)
 
+To update the packages installed by tea use --sync.
+
+	tea --sync
+
 ## What are Package Managers?
 
 Package managers automate installing, upgrading, configuring, and removing software.
 
-tea is not a package manager.
+tea is the next-generation, cross-platform package manager.
 
-*tea is unified packaging infrastructure*.
-
-To clarify, tea includes package manager functionality but it doesn't have install, update, configure, or uninstall commands because you use tea for more than just package management. If you want to be boring, you can use tea exclusively for package management, but we hope you use tea for much more. More about that later. Let's discuss how tea does package management.
+tea doesn't have install, update, configure, or uninstall commands. If you install the one-line shell hook, then tea will automatically install what you type if there is a package for it. If you don't use the one-line shell hook, then just type `tea` followed by what you want to be installed.
 
 There are basically 2 types of package managers: OS and source code package managers. An OS package manager installs tools that you can use in the terminal. A source code package manager installs libraries and source code files that a developer would use to create tools.
 
@@ -84,74 +86,85 @@ Existing source code managers (these run on all platforms).
 - pip
 - gem
 
-tea aims to work with both os and source code. At first, the focus is on managing source code (because that same source code is going to be used to then build everything else later on down the road). Because of this, the main tea documentation is aimed at developers.
+tea aims to work with both os and source code. At first, the focus is on managing source code (because that same source code is going to be used to then build everything else later on down the road).
 
 If you use one of the other package managers, tea isn't trying to replace the existing tools. tea's infrastructure is being designed so existing package managers will be able to use it. If you are involved in the other package managers, we really hope you are willing to consider our infrastructure.
 
 ## Find tea Packages
 
-There is a lot of room for improvement here. The packages are listed on tea's front page, [tea.xyz](https://tea.xyz), or the dedicated packages page, [tea.xyz/+](https://tea.xyz/+/).
+There is a lot of room for improvement here. The packages are listed on tea's front page, [tea.xyz](https://tea.xyz), or the dedicated packages page, [tea.xyz/+](https://tea.xyz/+/), or you can view all versions, [https://tea.xyz/bottles/](https://tea.xyz/bottles/).
 
 You can also look in ~/.tea/tea.xyz/var/pantry/projects. That won't list all of the software though.
 
 As of early December 2022, here's a short quick list of some useful tools.
 
 - [ffmpeg](https://tea.xyz/+ffmpeg.org/)
-- htop
+- [htop](https://tea.xyz/+htop.dev/)
 - [jq](https://tea.xyz/+stedolan.github.io/jq/)
-- mc
+- [mc](https://tea.xyz/+midnight-commander.org/)
+- [neovim](https://tea.xyz/+neovim.io/)
+- [nmap](https://tea.xyz/+nmap.org/)
 - [pcre](https://tea.xyz/+pcre.org/)
-- prettyping
-- vhs
+- [prettyping](https://tea.xyz/+denilson.sa.nom.br/prettyping/)
+- [VHS](https://tea.xyz/+charm.sh/vhs/)
 - [wget](https://tea.xyz/+gnu.org/wget/)
-- youtube-dl
+- [youtube-dl](https://tea.xyz/+youtube-dl.org/)
 
-And here is a short quick list of some programming languages.
+And here is a short quick list of some compilers and interpreters.
 
+- [bun](https://tea.xyz/+bun.sh/)
 - [c/c++/etc](hhttps://tea.xyz/+tea.xyz/gx/cc/)
 - [deno](https://tea.xyz/+deno.land/)
 - [go](https://tea.xyz/+go.dev/)
-- lua
+- [haskell](https://tea.xyz/+haskell.org/)
+- [lua](https://tea.xyz/+lua.org/)
 - [node](https://tea.xyz/+nodejs.org/)
+- [perl](https://tea.xyz/+perl.org/)
 - [python](https://tea.xyz/+python.org/)
 - [ruby](https://tea.xyz/+ruby-lang.org/)
 - [rust](https://tea.xyz/+rust-lang.org/)
+- [tcl](https://tea.xyz/+tcl.tk/tcl/)
 
-## tea Usage
+## Install packages
 
-In its most basic form, tea will install a package if needed *and* run a command or open a [REPL](https://en.wikipedia.org/wiki/Read-eval-print_loop) with the package in the PATH.
-
-```
-tea +pkg
-```
-
-In the text above, "+pkg" should be replaced with the name of the package. Here is a real example that installs wget and opens a REPL. The REPL has tea in the PATH. `which` is a command that shows which command will run if you type it in the terminal. If `which` can't find a command, then the command isn't in the PATH.
+In its most basic form, tea will install a package if needed *and* run the command.
 
 ```
-> tea +gnu.org/wget
-tea: installed: ~/.tea/gnu.org/wget/v1.21.3
-this is a temporary shell containing the following packages:
-openssl.org@1.1.118, gnu.org/wget@1.21.3
-when done type: `exit'
-tea ~ which wget
-~/.tea/gnu.org/wget/v1.21.3/bin/wget
-tea ~ wget
+> tea wget
+installed: ~/.tea/curl.se/ca-certs/v2022.7.19
+installed: ~/.tea/openssl.org/v1.1.1s
+installed: ~/.tea/gnu.org/wget/v1.21.3
 wget: missing URL
 Usage: wget [OPTION]... [URL]...
 
 Try `wget --help' for more options.
 ```
 
-If you don't want to run a REPL, specify a command (and optional args). Here is the basic form.
+If you really want to install something without running it, specify the package namespace and run `echo -n`.
 
 ```
-tea +pkg command [args]
+tea +pkg echo -n
 ```
 
-And this is how we'd execute wget.
+Example.
 
 ```
-tea +gnu.org/wget wget http://example.com
+> tea +gnu.org/wget echo -n
+installed: /opt/tea/curl.se/ca-certs/v2022.7.19
+installed: /opt/tea/openssl.org/v1.1.1s
+installed: /opt/tea/gnu.org/wget/v1.21.3
+> which wget
+wget not found
+> tea +gnu.org/wget which wget
+/Users/max/.tea/gnu.org/wget/v1.21.3/bin/wget
+```
+
+## tea Execution
+
+This is how we'd execute wget.
+
+```
+tea wget http://example.com
 ```
 
 You can also execute wget by specifying the path directly.
@@ -163,9 +176,13 @@ You can also execute wget by specifying the path directly.
 Here's a different example. This runs the Python "Hello, World" example. Installing and running Python has never been easier.
 
 ```
-> echo 'print("Hello, World")' | tea +python.org python
-tea: installed: /opt/tea/python.org/v3.11.0
+> echo 'print("Hello, World")' | tea python
 Hello, World
+```
+
+Or
+
+```
 > tea +python.org python -c 'print("Hello, World")'
 Hello, World
 ```
@@ -173,7 +190,7 @@ Hello, World
 Here is a Python script. Use TextEdit, Notepad, or a Terminal editor to create this file. Save this code and name it "hello-world.py".
 
 ```
-#!/usr/bin/env python
+#!/usr/local/bin/tea python
 
 print("Hello, World")
 ```
@@ -181,43 +198,24 @@ print("Hello, World")
 Run it like this.
 
 ```
-> tea +python.org hello-world.py
+> chmod 755 hello-world.py
+> ./hello-world.py
 Hello, World
-```
-
-If a file ends in ".py", tea will automatically add +python.org, so you don't need to. I gave the examples above because it helps to understand what is going on behind the scenes. Run it like this.
-
-```
-> tea hello-world.py
-Hello, World
-
 ```
 
 ## tea PATH
 
-Note, tea doesn't add anything it installs to the PATH. As shown above, you can execute the command directly or use tea to run stuff. The easiest way to get the stuff you install with tea added to the path (starting with the cli v0.14.5) is to create a symlink to tea using the name of the tool you'd like.
+Note, tea doesn't add anything it installs to the PATH. As shown above, use tea to run stuff or you can execute the command directly. If you really want to leave `tea` off, then you can create a symlink.
+
+```
+cd /usr/local/bin
+ln -s ~/.tea/gnu.org/wget/v\*/bin/wget
+```
+
+You can also symlink directly to tea, it will execute the symlink name.
 
 ```
 sudo ln -s tea /usr/local/bin/wget
-```
-
-That will create a symlink for wget. And it just works!
-
-You can also create these symlinks in a different directory and add that directory to the PATH. 
-
-```
-mkdir ~/.tea_bin
-ln -s /usr/local/bin/tea ~/.tea_bin/tea
-ln -s tea ~/.tea_bin/wget
-export PATH="$HOME/.tea_bin:$PATH"
-which wget
-/Users/james/.tea_bin/wget
-```
-
-To permanently add that path to your shell (zsh) run this.
-
-```
-echo 'export PATH="$HOME/.tea_bin:$PATH"' >> ~/.zshrc
 ```
 
 You can also create shell aliases or wrapper scripts. Here is an alias. Put this in ~/.zshrc
@@ -232,20 +230,6 @@ Here is a shell script. Put this in /usr/local/bin
 #!/bin/sh
 exec tea +foo/bar foo "$@"
 ```
-
-## Install a Package
-
-Right now there is no difference between running something with tea and installing something and running it. So if you only want to install something, then run a command that doesn't do anything.
-
-For example, install Python if missing and run python and print it's version.
-
-	tea +python.org python --version
-
-Or just run the echo command and print nothing.
-
-	tea +python.org echo ""
-
-Eventually, someone is going to write an extension that will only do installs. For now, because tea is designed to do more than just install packages it doesn't include the install command. Installing is just a by-product of using tea.
 
 ## Install a Specific Package Version
 
@@ -284,17 +268,17 @@ If you create symlinks, aliases, or wrapper scripts (see discussion of the path)
 
 ## Upgrading Packages
 
-Some utilities will try to update themselves, but you shouldn't do that. Use tea to install the newer version. You don't want to do this.
+Some utilities will try to update themselves, but you shouldn't do that. For example, you don't want to do this. It defeats the purpose of having versioned installs.
 
 ```
-tea +python.org=3.10.8 pip install --upgrade pip
+tea +python.org=3.10.8 pip install --upgrade pip <-- DON'T DO THIS
 ```
 
-It kind of defeats the purpose of having versioned installs.
+Use `tea --sync` to install newer versions. 
 
 ## Installing "Globally" into a Package Silo
 
-tea's packages are installed as siloed virtual environments. You probably don't want to install other packages into them.
+tea's packages are installed as siloed virtual environments. You may not want to install other packages into them.
 
 ```
 tea +python.org pip install some_package
