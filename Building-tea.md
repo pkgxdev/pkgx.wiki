@@ -5,8 +5,9 @@ Install tea if you haven't already.
 If you want to contribute, then fork [tea.xyz/cli](https://github.com/tea.xyz/cli) and clone that instead of the original.
 
 ```
-git clone https://github.com/tea.xyz/cli.git
-tea -X deno compile --allow-read --allow-write --allow-net --allow-run --allow-env --unstable --import-map=./cli/import-map.json --output tea ./cli/src/app.ts
+git clone https://github.com/teaxyz/cli.git
+tea task compile
+./tea
 ```
 
 ## Learn TypeScript
