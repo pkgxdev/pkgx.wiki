@@ -22,13 +22,13 @@ The tea installer is located at https://tea.xyz. When that webpage is loaded by 
 
 Here are some of the options when you install tea. For example, you can install it silently (answering yes to all the questions).
 
-	sh <(curl https://tea.xyz) -s
+	sh <(curl https://tea.xyz) --yes
 
 You can specify the location of tea. By default, tea is installed at "~/.tea". If you change it, remember that all examples with "~/.tea" should be replaced with your prefix.
 
 	sh <(curl https://tea.xyz) --prefix /opt/tea
 
-Be sure to set the TEA_PREFIX environment variable if you change the location.
+Be sure to set the `$TEA_PREFIX` environment variable if you change the location (otherwise it won’t work).
 
 	export TEA_PREFIX=/opt/tea
 
@@ -36,33 +36,30 @@ You can also download the installer.
 
 	curl -o install.sh https://tea.xyz
 
-You can also download the tea binary. `curl dist.tea.xyz` will print the url to the latest version. Or you can download it from the [releases page](https://github.com/teaxyz/cli/releases).
+You can also download the tea binary directly:
 
-	curl dist.tea.xyz
+	curl -o tea https://tea.xyz/$(uname)/$(uname -m)
+        chmod u+x tea
+        ./tea --help
 
-	# tea/cli
-
-	  We recommend our installer (`sh <(curl tea.xyz)`), however tea/cli is a
-	  standalone binary. Download for your platform and run it anywhere you like.
-
-	  macOS/apple   https://dist.tea.xyz/tea.xyz/darwin/aarch64/v0.20.0.tar.gz
-	  macOS/intel   https://dist.tea.xyz/tea.xyz/darwin/x86-64/v0.20.0.tar.gz
-	  linux/aarch64 https://dist.tea.xyz/tea.xyz/linux/aarch64/v0.20.0.tar.gz
-	  linux/intel   https://dist.tea.xyz/tea.xyz/linux/x86-64/v0.20.0.tar.gz
-
-	# Further Information
-
-	  https://github.com/teaxyz/cli
 
 ### Updating tea
 
-To update tea, run the same installer or download the newer binary.
+To update tea, run the same installer.
 
 	sh <(curl https://tea.xyz)
 
-To update the packages installed by tea use --sync.
+Or you can have tea update itself:
 
-	tea --sync
+        tea --sync +tea.xyz
+
+To update tea’s pantry run `tea --sync`.
+
+```sh
+$ tea --sync
+# ^^ inside a dev-env this also updates the packages in that env
+```
+
 
 ## What are Package Managers?
 
